@@ -10,25 +10,15 @@ import java.sql.SQLException;
 import java.util.Properties;
 
 public class Util {
-    private final String url;
-    private final String user;
-    private final String password;
+    private static final String URL = "jdbc:mysql://localhost:3306/1.1.3";
+    private static final String USER = "root";
+    private static final String PASSWORD = "root";
 
     public Util() {
-        Properties properties = new Properties();
-        try (InputStream input = new FileInputStream("src/main/resources/sql.properties")) {
-            properties.load(input);
-        } catch (FileNotFoundException e) {
-            System.out.println("Не удалось найти файл properties: " + e.getMessage());
-        } catch (IOException e) {
-            System.out.println("Не удалось загрузить файл properties: " + e.getMessage());
-        }
-        this.url = properties.getProperty("database.url");
-        this.user = properties.getProperty("database.user");
-        this.password = properties.getProperty("database.password");
+
     }
 
     public Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(url, user, password);
+        return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 }

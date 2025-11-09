@@ -9,7 +9,8 @@ import java.util.List;
 
 public class UserDaoJDBCImpl implements UserDao {
 
-    private static final String CREATE_TABLE = "CREATE TABLE IF NOT EXISTS users (" +
+    private static final String CREATE_TABLE =
+            "CREATE TABLE IF NOT EXISTS users (" +
             "id INT NOT NULL AUTO_INCREMENT, " +
             "name VARCHAR(255) NULL, " +
             "lastname VARCHAR(255) NULL, " +
